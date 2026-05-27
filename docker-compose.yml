@@ -1,0 +1,46 @@
+version: "3.8"
+
+services:
+  node1:
+    build: .
+    container_name: raft-node1
+    environment:
+      NODE_ID: node1
+      HTTP_ADDR: ":8080"
+      DATA_DIR: /data
+      PEERS: "node1=http://node1:8080,node2=http://node2:8081,node3=http://node3:8082"
+    ports:
+      - "8080:8080"
+    volumes:
+      - node1-data:/data
+
+  node2:
+    build: .
+    container_name: raft-node2
+    environment:
+      NODE_ID: node2
+      HTTP_ADDR: ":8081"
+      DATA_DIR: /data
+      PEERS: "node1=http://node1:8080,node2=http://node2:8081,node3=http://node3:8082"
+    ports:
+      - "8081:8081"
+    volumes:
+      - node2-data:/data
+
+  node3:
+    build: .
+    container_name: raft-node3
+    environment:
+      NODE_ID: node3
+      HTTP_ADDR: ":8082"
+      DATA_DIR: /data
+      PEERS: "node1=http://node1:8080,node2=http://node2:8081,node3=http://node3:8082"
+    ports:
+      - "8082:8082"
+    volumes:
+      - node3-data:/data
+
+volumes:
+  node1-data:
+  node2-data:
+  node3-data:
